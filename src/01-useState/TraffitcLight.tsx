@@ -16,9 +16,7 @@ type TrafficLightColor = keyof typeof colors
 export const TrafficLight = () => {
   const [ light, setlight ] = useState<TrafficLightColor> ( 'red' );
 
-  const handleColorChange = ( color: TrafficLightColor ) =>{
-
-    
+  const handleColorChange = ( color: TrafficLightColor ) =>{   
 
     setlight((prev ) =>{
       console.log({ prev })
