@@ -1,20 +1,27 @@
-import { useEffect } from 'react'
-import { getUserAction } from './api/get-user.action'
+import { use,  type Usable } from 'react'
+import {  type User } from './api/get-user.action'
 
-export const ClientInformation = ({id}: { id: number }) => {
+interface Props {
+    getUser: Usable<User>;
+} 
 
-    useEffect(() => {
-      getUserAction(id).then(console.log)    
-    }, [id])
+export const ClientInformation = ({ getUser}: Props) => {
+    const user = use(getUser);
+
+                                                                                                                                         
+
+    // useEffect(() => {
+    //   getUserAction(id).then(console.log)    
+    // }, [id])
     
 
   return (
     <div className=' bg-gradient flex flex-col gap-4'>
 
-    <h2 className='text-white text-4xl font-thin'>Carlos -123</h2>
+    <h2 className='text-white text-4xl font-thin'>{ user.name } - #{ user.id }</h2>
 
-    <p className='text-white text-2xl'> Ottawa, Canada</p>
-    <p className='text-white text-xl'> Un rol del usuario</p>
+    <p className='text-white text-2xl'>{ user.location}</p>
+    <p className='text-white text-xl'>{ user.role}</p>
 
 
 
