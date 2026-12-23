@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { Toaster    } from 'sonner';
 
 // import { HooksApp } from './HooksApp';
 // import { TrafficLight } from './01-useState/TraffitcLight';
@@ -10,23 +11,35 @@ import { createRoot } from 'react-dom/client';
 // import { TasksApp } from './05-useReducer/TaskApp';
 // import { ScrambleWords } from './05-useReducer/ScrambleWords';
 // import { MemoHook } from './06-memos/MemosHook';
-import { MemoCounter } from './06-memos/MemoCounter';
+// import { MemoCounter } from './06-memos/MemoCounter';
+// import { InstagromApp } from './07-useOptimistic/InstagromApp';
+
 
 
 import './index.css';
+import { ClientInformation } from './08-use-suspense/ClientInformation';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <Toaster />
+
     {/* <HooksApp /> */}
     {/* < TrafficLight /> */}
-    {/* { <TraffitcLightWithEffect />}  */}
-    {/* { <TraffitcLightWithHook />} */}
-    {/* < PokemonPage /> */}
-    {/* { <FocusScreen />} */}
-    {/* { <TasksApp />} */}
-    {/* { <ScrambleWords />} */}
-    {/* { <MemoHook />} */}
-    {<MemoCounter/>}
+    {/*  <TraffitcLightWithEffect />  */}
+    {/*  <TraffitcLightWithHook /> */}
+    {/*  PokemonPage /> */}
+    {/*  <FocusScreen /> */}
+    {/*  <TasksApp /> */}
+    {/*  <ScrambleWords /> */}
+    {/*  <MemoHook /> */}
+    {/* <MemoCounter/> */}
+    {/* <InstagromApp/> */}
+    <ClientInformation id={100}/>
+
+   
+   
+   
+    
   </StrictMode>,
 )
  
